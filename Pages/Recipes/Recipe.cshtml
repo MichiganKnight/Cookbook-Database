@@ -1,0 +1,24 @@
+﻿@page "{type}/{name}"
+@model CookbookDatabase.Pages.Recipes.RecipeModel
+@{
+    ViewData["Title"] = $"Cookbook Database - {Model.Recipe.Name}";
+}
+
+<div class="container-fluid">
+    <div class="text-center">
+        <h2>@Model.Recipe.Name</h2>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-12 text-center">
+            <img src="data:image;base64,@Convert.ToBase64String(Model.Recipe.Image)" alt="@Model.Recipe.Name" class="img-fluid" style="max-height: 70vh" />
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-12 text-center">
+            <a asp-page="RecipeList" asp-route-type="@Model.Type" class="btn btn-primary mt-2">Return to @Model.Type Recipes</a>
+        </div>
+    </div>
+</div>

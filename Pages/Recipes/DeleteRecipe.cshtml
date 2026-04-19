@@ -1,0 +1,25 @@
+﻿@page
+@model CookbookDatabase.Pages.Recipes.DeleteRecipeModel
+@{
+    ViewData["Title"] = $"Cookbook Database - Delete {@Model.Type} Recipe";
+}
+
+<div class="container">
+    <form method="post">
+        <input type="hidden" asp-for="@TempData["RecipeType"]" />
+        <div class="border p-3 mt-4">
+            <div class="row pb-2">
+                <h2 class="text-primary pl-3">Delete @Model.Type Recipe</h2>
+            </div>
+            <div class="mb-3">
+                <label>@Model.Type Recipe</label>
+                <input asp-for="@TempData["RecipeName"]" disabled class="form-control" />
+            </div>
+            <button type="submit" name="action" value="Delete" class="btn btn-danger" style="width: 150px">Delete</button>
+            <form method="post" asp-page-handler="RecipeList">
+                <input type="hidden" name="RecipeType" value="@Model.Type" />
+                <button type="submit" name="action" value="Back" class="btn btn-secondary mx-2">Back to @Model.Type Recipes</button>
+            </form>
+        </div>
+    </form>
+</div>

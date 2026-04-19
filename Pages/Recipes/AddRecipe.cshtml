@@ -1,0 +1,42 @@
+﻿@page "{type}"
+@model CookbookDatabase.Pages.Recipes.AddRecipeModel
+@{
+    ViewData["Title"] = $"Cookbook Database - Add {Model.Type} Recipe";
+}
+
+<div class="container">
+    <form method="post" enctype="multipart/form-data" asp-page-handler="OnPost">
+        <div class="border p-3 mt-4">
+            <div class="row pb-2">
+                <h2 class="text-center pl-3 text-center">Add New @Model.Type</h2>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label>Select @Model.Type Image</label>
+                <input class="form-control" type="file" id="RecipeImage" name="FileUpload.FormFile"/>
+                <span asp-validation-for="FileUpload.FormFile" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label>Enter @Model.Type Name</label>
+                <input class="form-control" type="text" id="RecipeName" name="FileUpload.RecipeName" readonly/>
+                <span asp-validation-for="FileUpload.RecipeName" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 200px;">Add @Model.Type Recipe</button>
+            <a asp-page="RecipeList" asp-route-type="@Model.Type" class="btn btn-secondary" style="width: 225px;">Back
+                to @Model.Type Recipes</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("RecipeImage").addEventListener("change", function (event) {
+        const file = event.target.files[0];
+
+        if (file) {
+            const fileName = file.name.split('.')[0];
+            document.getElementById("RecipeName").setAttribute("value", fileName);
+        }
+    });
+</script>

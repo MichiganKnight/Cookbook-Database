@@ -1,0 +1,59 @@
+﻿@page
+@model CustomRecipes.RecipeListModel
+@{
+    ViewData["Title"] = $"Cookbook Database - Custom Recipes";
+}
+
+<div class="container">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Custom Recipes</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-page="CreateRecipe" class="btn btn-primary">
+                <i class="bi bi-plus-square"></i> Create New Custom Recipe
+            </a>
+            <a asp-page="CreateMultiSectionRecipe" class="btn btn-primary">
+                <i class="bi bi-plus-square"></i> Create New Custom Recipe With Section
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped table-dark table-hover" style="width: 100%">
+        <thead>
+        <tr>
+            <th class="text-center">Recipe Name</th>
+            <th class="text-center">Delete Recipe</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (Model.CustomRecipes != null && Model.CustomRecipes.Any())
+        {
+            @foreach (dynamic recipe in Model.CustomRecipes)
+            {
+                <tr>
+                    <td class="text-center" width="80%"><a asp-page="Recipe" asp-route-type="@Model.CustomRecipes"
+                                                           asp-route-name="@recipe.Name">@recipe.Name</a></td>
+                    <td class="text-center">
+                        <form method="post" asp-page-handler="DeleteRecipe">
+                            <input type="hidden" name="RecipeName" value="@recipe.Name"/>
+                            <input type="hidden" name="RecipeId" value="@recipe.Id"/>
+                            <button type="submit" class="btn btn-danger mx-2"><i class="bi bi-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <form method="post" asp-page-handler="RecipeList">
+            <input type="hidden" name="RecipeType" value="Custom"/>
+            <button type="submit" name="action" value="Back" class="btn btn-secondary mx-2"><i
+                    class="bi bi-house-door-fill"></i> Home Page
+            </button>
+        </form>
+    </div>
+</div>

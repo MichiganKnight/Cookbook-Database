@@ -1,0 +1,27 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cookbook Database";
+}
+
+<div class="container-fluid">
+    <div class="text-center text-primary">
+        <h1>Cookbook Database</h1>
+    </div>
+    
+    <div class="d-grid gap-2 col-2">
+        <a asp-page="/CustomRecipes/RecipeList" class="btn btn-dark">Custom Recipes</a>
+        <br />
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Salad" class="btn btn-dark">Salads</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Soup" class="btn btn-dark">Soups</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Appetizer" class="btn btn-dark">Appetizers</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Meat" class="btn btn-dark">Meat</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Poultry" class="btn btn-dark">Poultry</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Seafood" class="btn btn-dark">Seafood</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Vegetable" class="btn btn-dark">Vegetables</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Side" class="btn btn-dark">Sides</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Dessert" class="btn btn-dark">Desserts</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Breakfast" class="btn btn-dark">Breakfast</a>
+        <a asp-page="/Recipes/RecipeList" asp-route-type="Misc" class="btn btn-dark">Misc</a>
+    </div>
+</div>

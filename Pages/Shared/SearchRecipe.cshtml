@@ -1,0 +1,59 @@
+﻿@page
+@using System.Globalization
+@model CookbookDatabase.Pages.Shared.SearchRecipeModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = $"Cookbook Database - Searched Recipe";
+}
+
+<div class="container">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">@(CultureInfo.CurrentCulture.TextInfo.ToTitleCase(@Model.SearchRecipe.ToLower())) Recipes</h2>
+        </div>
+    </div>
+
+    <br/><br/>
+
+    <table class="table table-bordered table-striped table-dark table-hover" style="width: 100%;">
+        <thead>
+        <tr>
+            <th class="text-center">Recipe Name</th>
+            <th class="text-center">Recipe Type</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (Model.SearchRecipes != null && Model.SearchRecipes.Any())
+        {
+            @foreach (dynamic recipe in Model.SearchRecipes)
+            {
+                <tr>
+                    @if (recipe.GetType().Name == "CustomRecipe")
+                    {
+                        <td class="text-center" width="80%"><a asp-page="../CustomRecipes/Recipe"
+                                                               asp-route-name="@recipe.Name">@recipe.Name</a></td>
+                        <td class="text-center">Custom</td>
+                    }
+                    else
+                    {
+                        <td class="text-center" width="80%"><a asp-page="../Recipes/Recipe"
+                                                               asp-route-type="@recipe.GetType().Name"
+                                                               asp-route-name="@recipe.Name">@recipe.Name</a></td>
+                        <td class="text-center">@recipe.GetType().Name</td>
+                    }
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="2" class="text-center">No Recipes Found</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="text-center">
+        <a asp-page="/Index" class="btn btn-secondary mx-2"><i class="bi bi-house-door-fill"></i> Home Page</a>
+    </div>
+</div>

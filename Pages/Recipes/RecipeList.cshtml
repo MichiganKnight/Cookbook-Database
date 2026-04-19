@@ -1,0 +1,97 @@
+﻿@page "{type}"
+@using CookbookDatabase.Model
+@model CookbookDatabase.Pages.Recipes.RecipeListModel
+@{
+    ViewData["Title"] = $"Cookbook Database - {Model.Type} Recipes";
+}
+
+<style>
+    .custom-scrollbar {
+        max-height: 60vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #6c757d #343a40;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #343a40;
+        border-radius: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #6c757d;
+        border-radius: 4px;
+        border: 2px solid #343a40;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: #5c636a;
+    }
+</style>
+
+<div class="container">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">@Model.Type Recipes</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-page="AddRecipe" asp-route-type="@Model.Type" class="btn btn-primary">
+                <i class="bi bi-plus-square"></i> Add New @Model.Type Recipe
+            </a>
+        </div>
+    </div>
+
+    <br/><br/>
+
+    <div class="table-responsive custom-scrollbar">
+        <table class="table table-bordered table-striped table-dark table-hover" style="width: 100%">
+            <thead>
+            <tr>
+                <th class="text-center">Recipe Name</th>
+                <th class="text-center">Delete Recipe</th>
+            </tr>
+            </thead>
+            <tbody>
+            @if (Model.Recipes != null && Model.Recipes.Any())
+            {
+                @foreach (Recipe recipe in Model.Recipes)
+                {
+                    <tr>
+                        <td class="text-center" width="80%"><a asp-page="Recipe" asp-route-type="@Model.Type"
+                                                               asp-route-name="@recipe.Name">@recipe.Name</a></td>
+                        <td class="text-center">
+                            <form method="post" asp-page-handler="DeleteRecipe">
+                                <input type="hidden" name="RecipeType" value="@Model.Type"/>
+                                <input type="hidden" name="RecipeName" value="@recipe.Name"/>
+                                <input type="hidden" name="RecipeId" value="@recipe.Id"/>
+                                <button type="submit" class="btn btn-danger mx-2"><i class="bi bi-trash-fill"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="2" class="text-center">No @Model.Type Recipes Found</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center">
+        <form method="post" asp-page-handler="RecipeList">
+            <input type="hidden" name="RecipeType" value="@Model.Type"/>
+            <button type="submit" name="action" value="Back" class="btn btn-secondary mx-2"><i
+                    class="bi bi-house-door-fill"></i> Home Page
+            </button>
+        </form>
+    </div>
+</div>
